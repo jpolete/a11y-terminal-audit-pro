@@ -40,6 +40,7 @@ export async function runAxeAudit({
   maxRetries,
   retryDelayMs,
   log,
+  axeConfig,
 }) {
   return withRetry(
     async () => {
@@ -50,7 +51,7 @@ export async function runAxeAudit({
       const axeMod = await import('@axe-core/puppeteer');
       const { AxePuppeteer } = axeMod;
 
-      const axeResults = await new AxePuppeteer(page).analyze();
+      const axeResults = await new AxePuppeteer(page).include(axeConfig.include).exclude(axeConfig.exclude).analyze();
       const violations = axeResults?.violations || [];
       const axeViolations = violations.length;
 

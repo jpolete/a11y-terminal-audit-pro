@@ -152,6 +152,7 @@ export async function runPipeline({ args, logger }) {
                     confidenceThreshold: verificationConfidenceThreshold,
                     gridSize: verificationGridSize,
                   },
+                  axeConfig: { ...config.axe },
                 });
 
                 report.push(data);

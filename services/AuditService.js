@@ -55,6 +55,7 @@ export class AuditService {
     };
     const auth = opts.auth;
     const toolAuth = buildToolAuthOptions(auth, url);
+    const axeConfig = opts.axeConfig;
 
     const result = {
       url,
@@ -117,6 +118,7 @@ export class AuditService {
             maxRetries,
             retryDelayMs,
             log,
+            axeConfig,
           });
 
           result.axeViolations = axeResult.axeViolations;

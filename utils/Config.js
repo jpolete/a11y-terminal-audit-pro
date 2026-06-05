@@ -360,6 +360,27 @@ export class Config {
         }
       }
     }
+    if(result.axe) {
+      result.axe = { ...result.axe };
+      if(result.axe.exclude !== undefined) {
+        if(typeof result.axe.exclude === 'string') {
+          result.axe.exclude = [result.axe.exclude]
+        } else {
+          if(!Array.isArray(result.axe.exclude)) {
+            result.axe.exclude = []
+          }
+        }
+      }
+      if(result.axe.include !== undefined) {
+        if(typeof result.axe.include === 'string') {
+          result.axe.include = [result.axe.include]
+        } else {
+          if(!Array.isArray(result.axe.include)) {
+            result.axe.include = []
+          }
+        }
+      }
+    }
 
     return result;
   }
